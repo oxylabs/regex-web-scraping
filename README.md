@@ -10,7 +10,32 @@
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 </p>
 
-# Creating virutal environment
+- [What is RegEx web scraping?](#what-is-regex-web-scraping)
+- [Creating a virtual environment](#creating-a-virtual-environment)
+- [Installing requirements](#installing-requirements)
+- [Importing the required libraries](#importing-the-required-libraries)
+- [Sending the GET request](#sending-the-get-request)
+- [Selecting data](#selecting-data)
+- [Processing the data using RegEx](#processing-the-data-using-regex)
+- [Saving the output](#saving-the-output)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is RegEx web scraping?
+
+RegEx web scraping means pulling values out of a page with regular expressions — pattern matching
+over the raw HTML as text — instead of walking a parsed document tree. A pattern describes the
+characters around the value you want, and `re.findall` returns every piece of text that matches.
+
+It is a sharp tool with a narrow handle. For a value with a stable, local shape — a price, a date,
+an ID inside an attribute — a regular expression is short and fast. For anything that depends on
+the structure of the document, a parser is the right answer, which is why this tutorial uses
+BeautifulSoup to isolate a region first and applies regular expressions only inside it.
+
+## Creating a virtual environment
 
 ```bash
 python3 -m venv scrapingdemo
@@ -20,7 +45,7 @@ python3 -m venv scrapingdemo
 source ./scrapingdemo/bin/activate
 ```
 
-# Installing requirements
+## Installing requirements
 
 ```bash
 pip install requests
@@ -30,7 +55,7 @@ pip install requests
 pip install beautifulsoup4
 ```
 
-# Importing the required libraries
+## Importing the required libraries
 
 ```python
 import requests
@@ -143,3 +168,58 @@ with open("output.txt", "w") as f:
        f.write(title + "\t" + price + "\n")
 
 ```
+
+## Practical use cases
+
+| Use case | What it shows |
+| --- | --- |
+| Fetching the page | A `requests` GET, with the response handed on for parsing |
+| Narrowing with BeautifulSoup | Selecting the region of HTML the expressions will run against |
+| Writing the first expression | Finding the repeating pattern, then generalising it |
+| Writing the second expression | The same method applied to a second field |
+| Extracting the matches | `re.findall` returning the values, and what the groups contain |
+| Saving the output | Writing the extracted values out to a file |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=regex-web-scraping&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Should I parse HTML with regular expressions?
+
+Not the document structure, no — nested tags are not something a regular expression can track reliably. Use a parser to reach the right element, then a regular expression on the text inside it. That combination is what this tutorial demonstrates.
+
+### When is RegEx the better choice?
+
+When the value has a recognisable shape and the surrounding markup does not matter: prices, dates, phone numbers, IDs embedded in a URL or an inline script that a parser sees only as text.
+
+### What is the difference between `re.findall` and `re.search`?
+
+`findall` returns every match as a list, `search` returns the first match as an object you can ask for groups and positions. Use `findall` when you expect many values, `search` when you expect one.
+
+### Why does my expression match nothing?
+
+Usually because the HTML you are matching against is not what you saw in the browser — whitespace differs, attributes are reordered, or the content was added by JavaScript and never appeared in the response at all. Print the fetched HTML and match against that.
+
+### What if the page renders its content in the browser?
+
+Then there is nothing in the response for a pattern to match. Either drive a real browser or let [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=regex-web-scraping&groupid=877) render the page and return the finished HTML.
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=regex-web-scraping&groupid=877) — managed fetching, rendering and parsing, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=regex-web-scraping&groupid=877)
+- [Python web scraping](https://oxylabs.io/blog/python-web-scraping?utm_source=github&utm_medium=referral&utm_content=regex-web-scraping&groupid=877)
+- [Beautiful Soup parsing tutorial](https://github.com/oxylabs/beautiful-soup-parsing-tutorial) — the parser used here
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=regex-web-scraping&groupid=877)
+- [Web scraping tutorials](https://github.com/oxylabs/web-scraping-tutorials) — the full index of Oxylabs tutorial repositories
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=regex-web-scraping&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
